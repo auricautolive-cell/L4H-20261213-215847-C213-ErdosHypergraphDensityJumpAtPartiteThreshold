@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-215847-C213-ErdosHypergraphDensityJumpAtPartiteThreshold",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "fcc275863983e055a3fe9d3ce64d127f931ed78874b5dfc2264a779836313fcf",
+      "source": {
+        "revision": "c76be9d0662b7d00268fd689714e6da9f28938f2",
+        "path": "README.md",
+        "sha256": "458c61659b37ed3554c22d1c756548e8fe904f0f7cda854b8126b3df20380129",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Discrete Mathematics 1 (1971), printed p. 3, the paragraph beginning “I am certain that the following result is true” after the consequence of (5). Repeated in Hypergraph Seminar (1974), §II, from the last line of p. 79 to the first paragraph of p. 80.",
+        "prior_credit": "Paul Erdős proved the complete partite subhypergraph theorem that gives the baseline density in 1964. The anonymous Zenodo preprint Counterexamples to Erdős Problem 1075, version 7, gives a refutation starting at uniformity five and includes Lean sources. The preprint reports that uniformities three and four remain open."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each integer \\(r\\ge 3\\), is there a real constant \\(c_r>1/r^r\\) with the following property? For every \\(\\varepsilon>0\\), one can choose a size \\(m=m(n)\\) tending to infinity with \\(n\\). For every sufficiently large \\(n\\), every \\(r\\)-uniform hypergraph on \\(n\\) vertices with at least \\((1+\\varepsilon)(n/r)^r\\) edges contains a subhypergraph on exactly \\(m(n)\\) vertices with at least \\(c_r m(n)^r\\) edges.",
+          "title": "Erdős’s conjecture on density jumps at the complete multipartite hypergraph threshold",
+          "value": "This target tests whether a single density gain works for every positive excess above the complete equal-part threshold at each uniformity. It gives a precise way to verify a counterexample to the universal claim."
+        },
+        "zh": {
+          "statement": "对每个整数 \\(r\\ge 3\\)，是否存在实常数 \\(c_r>1/r^r\\) 满足下述性质？对每个 \\(\\varepsilon>0\\)，都可以选定一个随 \\(n\\) 趋于无穷的大小 \\(m=m(n)\\)。当 \\(n\\) 充分大时，任意有 \\(n\\) 个顶点且至少有 \\((1+\\varepsilon)(n/r)^r\\) 条边的 \\(r\\)-均匀超图，都包含一个恰有 \\(m(n)\\) 个顶点且至少有 \\(c_r m(n)^r\\) 条边的子超图。",
+          "title": "Erdős 关于完全均衡多部超图阈值处密度跳跃的猜想",
+          "value": "这个命题检验每个均匀度下是否存在一个固定的密度增量，对超过完全等部超图阈值的每个正余量都有效。它也为核验全称猜想的反例给出明确目标。"
+        }
+      }
+    }
+  }
 }
