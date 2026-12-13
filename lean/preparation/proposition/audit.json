@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "原文 1971 年点名 r 等于 3 未解，1974 年另述普通图 r 等于 2 的已知情形。r 等于 3 纳入，c 恰等于基线排除。",
+      "clause": "uniformity-and-constant",
+      "conclusion": "这一条登记原猜想的正向命题。原题问每个 r 是否都有这样的常数，因此固定全称命题的证明或否证都直接回答原问。",
+      "definitions": "r 是每条超边的顶点数，c 是以子图顶点数的 r 次幂为分母的边数系数。实数 1 除以实数 r 的 r 次幂等于原文的 r 的负 r 次幂。",
+      "dependencies": "这里用到标准 Mathlib 的自然数、实数、强制转换和自然指数幂。固定 Formal Conjectures 陈述同样把常数放在 ε 之前。",
+      "hypotheses": "外层蕴含的前件是 3 ≤ r。c 严格高于多部基线，与对所有正余量的保证同时成立，二者由同一个存在量词约束。",
+      "nonvacuity": "r 等于 3、ε 等于 1 时，每个至少六点的完全三均匀超图都超过输入门槛，因而本条提出的统一常数具有实际约束。",
+      "quantifiers": "先让自然数 r 遍历全部合格均匀度，再为这个 r 选实数 c。选定的 c 对内层每一个正实数 ε 共用，允许不同 r 采用不同 c。",
+      "scope_and_credit": "猜想归 Paul Erdős。Zenodo v7 定理 1 排除五均匀度的所有候选常数，取这一均匀度便否定整个全称命题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k 等于 0 自动成立，k 等于 1 则最终排除空子图。m 可在有限个小阶数上为零，题面也只要求渐近保证。",
+      "clause": "excess-and-growing-order",
+      "conclusion": "每个足够大的阶数上，所有满足条件的超图共享准确阶数 m n，具体的 S 可以随 E 改变。发散条件和超图保证共享同一个 m。",
+      "definitions": "m 是从自然数到自然数的函数，代表每个点数对应的子图阶数。逐个 k 的最终下界展开了自然数函数趋于正无穷的定义。",
+      "dependencies": "固定上游的 Tendsto m atTop atTop 与此逐个 k 的展开相同。Zenodo 桥接从此条件直接得到对任意固定下界的最终保证。",
+      "hypotheses": "严格条件 0 < ε 允许 m 依赖 r、已选 c 和 ε。发散条件先行于超图前件，包含所有足够大的 n，包括某些阶数上无合格超图的情况。",
+      "nonvacuity": "任意固定大小都无法满足所有 k，这堵住挑一个固定局部图充当解答的做法。反例可取超过 k 等于 1 所给门槛的阶数。",
+      "quantifiers": "对每个正 ε 选择同一个函数 m，选择发生在 n 和超图 E 之前。对每个 k 单独取门槛 N，使此后每个 n 都满足 m n 至少为 k。",
+      "scope_and_credit": "两版 Erdős 原文都写 m 等于 m(n) 并趋于无穷。Zenodo 的非空子集反例只需取 k 等于 1，即可击破这一更强的统一保证。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "只有足够大的 n 受约束。大余量可能使阈值超过可用边数，此时该 n 的蕴含成立。非整除阶数照常比较，不作整数除法。",
+      "clause": "host-order-and-edge-threshold",
+      "conclusion": "对于达到门槛的每个合格宿主，结论给一个达到局部边数要求的顶点子集。只要求任意大的部分宿主阶数会弱化这个正向保证。",
+      "definitions": "Fin n 提供 n 个标号顶点，E.card 是实际边数。n 和 r 先转成实数再作除法和乘方，基线因此在任意 n 上都有定义。",
+      "dependencies": "比较使用实数及自然边数转换。1971 和 1974 的整数阈值可通过删去多余边以及将输入余量减半与此实数下界对应。",
+      "hypotheses": "均匀性与边数下界是相继的两个前件。边数至少为一加 ε 乘以基线，恰好等于实数阈值时也有资格。",
+      "nonvacuity": "完全 r 均匀超图的边数除以 n 的 r 次幂趋于 1/r!，严格大于基线 1/r^r，故每个固定 r 都有正余量使所有充分大阶数有合格宿主。",
+      "quantifiers": "选定 ε 和 m 以后取一个宿主门槛 N。每个 n 达到 N 后，全称遍历 Fin n 上的每个 E，门槛 N 因其位置统一适用于这些 E。",
+      "scope_and_credit": "这保留了两版原问的乘法余量。v7 定理以一个固定的正 ε 提供任意大阶数的合格宿主，正好越过目标为该 ε 选出的门槛。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空边集符合逐边均匀性，在 n 大于零且 ε 正时不够输入阈值。一个宿主顶点即使不属于任何边也照常计入 n。",
+      "clause": "finite-simple-uniform-edges",
+      "conclusion": "这样的表示与原始简单均匀超图保顶点数和边数对应。重编号也保子集包含关系，故所找的 S 可拉回原超图。",
+      "definitions": "双层 Finset 把每条边表示为不同顶点的无序有限集合，并把整族边也表示为集合。Fin n 同时保留了宿主中的孤立顶点。",
+      "dependencies": "需要 Mathlib 的 Fin、Finset、成员和基数。v7 的 UniformHypergraph 把 edges 和 uniform 存为这两项数据。",
+      "hypotheses": "uniform 的内容由每条 e 的自然数基数恰为 r 给出，有限性和简单性由类型保证。后续边数比较使用 E.card。",
+      "nonvacuity": "完全均匀超图以及冻结 v7 的膨胀反例均可表示为这个类型，故类型和均匀条件允许原问的典型例子和反例。",
+      "quantifiers": "对每个合格阶数 n 遍历整族边 E，再对里面的每条 e 检查基数。具有任意 n 点顶点集的超图可双射重编号到 Fin n。",
+      "scope_and_credit": "1971 年的 r-graph 定义及 1974 年的记号均数不同顶点组成的边。正文和假设译文都保留简单超图的范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "等于实数输出下界时合格。公式本身允许 m(n) 为零，但发散条件使充分大阶数的输出必须非空。",
+      "clause": "exact-order-and-local-density",
+      "conclusion": "输出同时要求恰有 m(n) 个点和至少 c 乘以 m(n) 的 r 次幂条边。两个条件由合取连接，差一个顶点或少一条必需边都不够。",
+      "definitions": "S.card 表示所选顶点数，过滤后的边集合基数表示这个顶点集中的诱导边数。输出下界先将顶点数取 r 次幂，再乘以实数 c。",
+      "dependencies": "Mathlib 的 Finset.filter、包含关系和基数足以表达输出。对给定 S，保留全部包含边与允许自行挑选边得到相同的存在性结论。",
+      "hypotheses": "此结论受同一个 c 和 ε 支配。宿主须越过全局阈值，输出比较使用所选 S 的实际阶数，再由基数等式替换成 m(n)。",
+      "nonvacuity": "固定 v7 选出的任意大反例对每个非空 S 都给严格上界。选到 m(n) 至少为 1 的阶数时，同一个 S 的上下界直接矛盾。",
+      "quantifiers": "对每个满足均匀度和全局阈值的 E 存在一个 S。S 的阶数要等于先前统一选定的 m(n)，S 本身允许随 E 与 n 改变。",
+      "scope_and_credit": "这对应两版原问的子图结论。v7 定理 1 对所有非空大小同时成立，因而覆盖冻稿的恰好大小和统一大小函数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 S 等于全顶点集时保留所有边。当 S 的大小小于 r 时没有可保留的 r 元边，包括 S 为空的情况。",
+      "clause": "induced-edges",
+      "conclusion": "任一以 S 为顶点集的子超图的边都出现在过滤结果中，故一般子超图能达到下界时诱导子超图也能达到。反向可直接取诱导子超图。",
+      "definitions": "e ⊆ S 等价于 e 的每个顶点都在 S。由此过滤得到 S 上的全部诱导边，顶点集仍指定为 S，包含其中的孤立点。",
+      "dependencies": "v7 的 UniformHypergraph.inducedEdges 用完全相同的 e ⊆ S 过滤。正文目标无需引入 v7 的构造或 Formal Conjectures 的辅助模块。",
+      "hypotheses": "被保留的边已属于 E，因而原来的 r 均匀条件也适用于每条保留边。增加选中顶点总会保留此前能够保留的边。",
+      "nonvacuity": "恰包含一条宿主边的 r 点集至少保留该边，过滤计数确实使用给定顶点集的信息。v7 的上界覆盖所有这种非空集合。",
+      "quantifiers": "S 在主图 E 固定后才选择。过滤表达式检查 E 中的每条边，并按其所有顶点均属于 S 来确定是否保留。",
+      "scope_and_credit": "原文中的普通子超图加上边数下界已足够导出同顶点集的诱导形式。这个重写也使冻结目标和 v7 反例的边数可以直接比较。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "整除时实数表达式就是构造的准确整数边数。非整除时仍以同一实数函数为比较阈值，目标的 n 量词保持原范围。",
+      "clause": "balanced-partite-baseline",
+      "conclusion": "等部边数解释阈值的来源。目标要求输入在此基础上乘一加 ε，并要求输出局部系数严格高于子图的等部基线系数。",
+      "definitions": "有 r 个等大的顶点部，每条边逐部各取一顶点。每部有 n/r 个选择，乘积给出 n/r 的 r 次幂条边。",
+      "dependencies": "基线公式由乘法计数得到。1964 年定理 1 的上界保证任意固定的等部大小最终可找到，取递增大小得到原文使用的渐近基线。",
+      "hypotheses": "计算等部构造边数使用 r 整除 n 和 r 至少为 3。正式宿主的前件只要求均匀性与超过相应实数基线的边数。",
+      "nonvacuity": "等部构造正好达到基线，完全均匀超图可承受严格正余量。两种构造分别说明阈值由来和存在合格输入。",
+      "quantifiers": "说明中的整除条件只量化解释等部构造的阶数。正式命题仍遍历全部足够大的自然数 n，包括不能分成相同整数部大小的阶数。",
+      "scope_and_credit": "1964 年定理给出基线系数。1971 年提出的严格提高是本题。以总可能边数归一化时端点为 r! / r^r，三均匀时是 2/9。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2688def11d43a44dda5df251f2f2352ef1a51abe5f8525dc52d727ff2b2ba2e5",
+  "repository": "lean4human/L4H-20261213-215847-C213-ErdosHypergraphDensityJumpAtPartiteThreshold",
+  "reviewer_operation": "site-review-98XdMCTkJmQnFVGS9UwWt3utUVULTt8fqDrlkUoPuq0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "已逐页核对 1971 年印刷第 3 页和 1974 年第二节第 79–80 页。固定目录快照与入口记录的 SHA-256 相同。1971 年可作为已核实原文年份，1964 年印刷第 185 页定理 1 的上界仅保证大等部子图，逐步增大固定部大小给出基线。作者归 Paul Erdős，冻结登记的 open-question、form=conjecture、source=research-paper 和极值组合、图论标签符合原版和题目领域。Bloom 的 open-as-of 2025-10-05 对应冻结状态记录的历史日期。https://users.renyi.hu/~p_erdos/1971-09.pdf#page=3 https://users.renyi.hu/~p_erdos/1974-10.pdf#page=6 https://users.renyi.hu/~p_erdos/1964-13.pdf#page=3 https://www.erdosproblems.com/1075\n\n第 3 修订的管理详情与固定题稿双语题名、来源、题面和假设一致，Lean 输入与目标的命题体一致。固定 Git 文件读回与两份本地文件逐字一致。使用指定 KaTeX 0.19.1 严格模式渲染了实际中英文题面与假设的全部 44 处公式，每种语言题面 11 处、假设 11 处，逐项核对 r≥3、c 的严格下界、ε 的正性、统一阶数和两个边数下界。固定的 Formal Conjectures 第 42–49 行同样表述正命题，声明体是 sorry。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/1075.lean#L42-L49\n\nZenodo v7 记录 22667633 署名 Anonymous，日期为 2026-09-08，记录级许可为 CC BY 4.0。PDF 和 Lean ZIP 均按该版文件清单核对了摘要。PDF 的 SHA-256 为 619220ef69ca040c7b20d2e574a7dbec68ce4ee5f0dd21c1ee6b952c6655e160，ZIP 的 SHA-256 为 cb4041c3287320c567925f4937ef62e315e18182ec7fbc548229e33def1cfa44。ZIP 未附独立许可文件，许可依据为同时登记 PDF 和 ZIP 的 v7 记录元数据。引用此版保留 Anonymous、作品名、版本 DOI 和许可，改编代码需标明改动。管理详情把书面证明与 Lean 归档都登记为 prior-solution，定位分别落到印刷第 2 页定理 1、第 7 页证明和推论 7、第 8 页推论证明，以及归档中的对应声明。Liu–Mubayi arXiv:2605.13567v1 定理 1.1 的三均匀非跳跃值为 4/9。本站三均匀端点以可能边数归一化是 2/9，该引文作为背景，v7 结语继续把三、四均匀端点列为开放。https://doi.org/10.5281/zenodo.22667633 https://creativecommons.org/licenses/by/4.0/ https://arxiv.org/html/2605.13567v1#S1.Thmtheorem1\n\nv7 以循环构造的拉格朗日上界约束全部诱导边数，并按固定类比例膨胀，使同一正余量对任意大宿主有效。归档 erdos-1075/Erdos1075/Main.lean 第 59–67 行的 Erdos1075.erdos1075_counterexamples 量化每个 r≥5 和每个高于基线的候选系数。erdos-1075/checks/FormalConjecturesBridge.lean 第 18–51 行的 Erdos1075.erdos_1075 否证其以任意固定大小下界定义的版本。对本站目标，假设 P 并取 r=5，把所得 c 传给反例声明获得固定 ε。在 m(n)≥1 的发散门槛和主图保证的门槛的最大值以上选到反例 H。H.uniform 与目标前件一致，H.inducedEdges 和目标对同一个 E 按 e ⊆ S 过滤。目标给出的非空 S 同时满足边数至少为和严格小于同一 c·|S|^5，由此得到 ¬wishpool_target_prop。https://zenodo.org/records/22667633/files/erdos-1075-lean.zip\n\n本次 approve 表示冻结题面的逐条来源与命题对应通过。归档源码的公理守卫预期输出 propext、Classical.choice 和 Quot.sound。本次查验为静态核对。本站目标准入待相应固定提交的正式准入回执，站内 disproved 待对应证明 PR 的固定 head 通过必需 CI，核对同一运行与尝试的证明回执，再核对合并和公开指针。",
+  "source_digest": "1b9bc006d76abb5eb12f6feb1f67761784ba8713f46d272db2e4befddeb691c3",
+  "target_id": "proposition"
+}

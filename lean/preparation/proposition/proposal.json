@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer \\(r\\ge 3\\), is there a real constant \\(c_r>1/r^r\\) with the following property?",
+      "id": "uniformity-and-constant",
+      "lean_fragment": "∀ r : ℕ, 3 ≤ r →\n  ∃ c : ℝ, 1 / (r : ℝ) ^ r < c ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个 \\(\\varepsilon>0\\)，都可以选定一个随 \\(n\\) 趋于无穷的大小 \\(m=m(n)\\)。",
+      "id": "excess-and-growing-order",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →\n      ∃ m : ℕ → ℕ,\n        (∀ k : ℕ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n → k ≤ m n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every sufficiently large \\(n\\), every \\(r\\)-uniform hypergraph on \\(n\\) vertices with at least \\((1+\\varepsilon)(n/r)^r\\) edges",
+      "id": "host-order-and-edge-threshold",
+      "lean_fragment": "∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n          ∀ E : Finset (Finset (Fin n)),\n            (∀ e ∈ E, e.card = r) →\n            (1 + ε) * ((n : ℝ) / (r : ℝ)) ^ r ≤ (E.card : ℝ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "超图是有限简单超图。每条边是由 \\(r\\) 个不同顶点组成的无序集合。",
+      "id": "finite-simple-uniform-edges",
+      "lean_fragment": "∀ E : Finset (Finset (Fin n)),\n            (∀ e ∈ E, e.card = r) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "都包含一个恰有 \\(m(n)\\) 个顶点且至少有 \\(c_r m(n)^r\\) 条边的子超图。",
+      "id": "exact-order-and-local-density",
+      "lean_fragment": "∃ S : Finset (Fin n), S.card = m n ∧\n              c * (S.card : ℝ) ^ r ≤ ((E.filter (fun e => e ⊆ S)).card : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a vertex subset \\(S\\), the induced subhypergraph retains every edge contained in \\(S\\).",
+      "id": "induced-edges",
+      "lean_fragment": "E.filter (fun e => e ⊆ S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "若 \\(r\\) 整除 \\(n\\)，把顶点分成 \\(r\\) 个等大的部，取遍每部恰好选一个顶点组成的边，所得完全 \\(r\\) 部超图恰有 \\((n/r)^r\\) 条边。",
+      "id": "balanced-partite-baseline",
+      "lean_fragment": "((n : ℝ) / (r : ℝ)) ^ r",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-73056e17b967f1941d3da8d5e5c086154bb68ecb",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition fixes the order of the quantifiers and expresses the local edge count on an induced vertex set. The published example at uniformity five refutes the universal statement. The preprint reports the cases of uniformities three and four as open.",
+      "credit": "Paul Erdős published the conjecture in 1971 and restated it in 1974. His 1964 theorem gives the baseline. The Zenodo record for version seven credits the counterexamples and the accompanying Lean archive to Anonymous.",
+      "motivation": "The balanced complete multipartite construction sets the baseline. Erdős asked whether any positive excess above it forces a fixed gain in density on a growing subhypergraph.",
+      "statement": "For each integer \\(r\\ge 3\\), is there a real constant \\(c_r>1/r^r\\) with the following property? For every \\(\\varepsilon>0\\), one can choose a size \\(m=m(n)\\) tending to infinity with \\(n\\). For every sufficiently large \\(n\\), every \\(r\\)-uniform hypergraph on \\(n\\) vertices with at least \\((1+\\varepsilon)(n/r)^r\\) edges contains a subhypergraph on exactly \\(m(n)\\) vertices with at least \\(c_r m(n)^r\\) edges.",
+      "title": "Erdős’s conjecture on density jumps at the complete multipartite hypergraph threshold"
+    },
+    "zh": {
+      "contribution": "冻结命题明确了量词顺序，并用诱导子超图计数。公开文献中的五均匀反例否证全称猜想。该预印本记载三均匀和四均匀情形仍待解。",
+      "credit": "Paul Erdős 于一九七一年发表猜想，一九七四年重述。他一九六四年的定理给出基线。Zenodo 第七版署名匿名，附有反例及 Lean 源码。",
+      "motivation": "完全均衡多部构造给出边密度基线。Erdős 问，只要全图密度比基线高出任意正余量，能否在规模增长的子超图里保证固定的密度增量。",
+      "statement": "对每个整数 \\(r\\ge 3\\)，是否存在实常数 \\(c_r>1/r^r\\) 满足下述性质？对每个 \\(\\varepsilon>0\\)，都可以选定一个随 \\(n\\) 趋于无穷的大小 \\(m=m(n)\\)。当 \\(n\\) 充分大时，任意有 \\(n\\) 个顶点且至少有 \\((1+\\varepsilon)(n/r)^r\\) 条边的 \\(r\\)-均匀超图，都包含一个恰有 \\(m(n)\\) 个顶点且至少有 \\(c_r m(n)^r\\) 条边的子超图。",
+      "title": "Erdős 关于完全均衡多部超图阈值处密度跳跃的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-215847-C213-ErdosHypergraphDensityJumpAtPartiteThreshold",
+  "review_scope": {
+    "boundary_cases": "纳入 r=3，要求 ε>0 且 c 严格超出基线。两个边数下界均允许等号。等部分割仅解释整除时的基准边数，宿主允许任意足够大阶数。m 的发散保证充分大阶数最终排除空集。",
+    "correspondence": {
+      "conclusion": "每个足够大阶数的合格宿主含一个恰有 m(n) 个顶点、诱导边数至少为 c 乘以 m(n) 的 r 次幂的子图。m 趋于无穷按每个自然数下界最终都能达到展开。证明 P 对应肯定原问，证明 ¬P 对应否证。",
+      "correspondence": "原文用方括号取整并指定边数。删边可把至少该整数的宿主化为恰好这些边。由原文推出实数版本时，把输出 c 换成严格介于基线和 c 的常数，m 的发散使新旧下界之差最终超过一条边。反向把输入余量减半，原整数阈值在 n 充分大时仍达到减半后的实数阈值，输出可保留所需整数条边。",
+      "definitions": "每个有限顶点集可重编号为 Fin n。双层 Finset 保证简单边集，每条边恰含 r 个不同顶点。在 S 上通过 e ⊆ S 选取诱导边，原文中可任取的子超图的边数至多为此计数。",
+      "hypotheses": "逐个自然数 r 至少为 3 先取实数 c 严格高于 1/r^r，再处理每个正实数 ε。m 和全局阶数门槛先于 E 选定。全局宿主须为 r 均匀且边数至少为 (1+ε)(n/r)^r。",
+      "reviewer": "site-review-98XdMCTkJmQnFVGS9UwWt3utUVULTt8fqDrlkUoPuq0",
+      "scope": "冻结目标覆盖原问的整个 r≥3 范围。v7 定理 1 的五均匀反例已回答全称问，推论 7 把反例扩至每个 r≥5。该版结语把 r=3、4 端点列为开放。1974 年相邻普通图背景及公式（9）的问题各有独立范围。https://zenodo.org/records/22667633/files/erdos-1075-counterexample.pdf#page=7",
+      "source_statement": "Paul Erdős 在《On some extremal problems on r-graphs》（1971）印刷第 3 页公式（5）的推论后提出此猜想，1974 年《Extremal problems on graphs and hypergraphs》第二节第 79–80 页重述。Bloom 第 1075 题明确采用逐个 r、共同常数以及任意正余量的量词。https://users.renyi.hu/~p_erdos/1971-09.pdf#page=3 https://users.renyi.hu/~p_erdos/1974-10.pdf#page=6 https://www.erdosproblems.com/1075"
+    },
+    "dependencies": "冻结目标使用 Mathlib 的 Fin、Finset、集合包含、实数及自然数幂。Formal Conjectures 的固定正向声明有 sorry。v7 归档使用 Lean 4.33.0 与 Mathlib db584cd6d46c92f209a44c0f1c829460d327499d，自带反例和逻辑桥接。本站通过冻结目标的准入回执确认目标，通过题仓固定证明提交的 CI 回执确认否证。",
+    "domains": "r、n、子图大小、发散下界和各阶数门槛都取自然数。c 与 ε 是实数。比较时将有限边数和顶点数转换到实数，幂指数仍是同一个 r。",
+    "nonvacuity": "对每个 r≥3，完全 r 均匀超图的边数除以 n 的 r 次幂趋近于 1/r!，大于 1/r^r。因而某些正余量可由所有充分大的完全超图满足。v7 还对 r=5 和每个 c 给出固定正 ε 以及任意大合格反例，且其每个非空子集都达不到 c。",
+    "preparer": "site-publication-73056e17b967f1941d3da8d5e5c086154bb68ecb",
+    "reviewer": "site-review-98XdMCTkJmQnFVGS9UwWt3utUVULTt8fqDrlkUoPuq0",
+    "source_sha256": "1b9bc006d76abb5eb12f6feb1f67761784ba8713f46d272db2e4befddeb691c3",
+    "target_digest": "fcc275863983e055a3fe9d3ce64d127f931ed78874b5dfc2264a779836313fcf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Discrete Mathematics 1 (1971), printed p. 3, the paragraph beginning “I am certain that the following result is true” after the consequence of (5). Repeated in Hypergraph Seminar (1974), §II, from the last line of p. 79 to the first paragraph of p. 80.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős proved the complete partite subhypergraph theorem that gives the baseline density in 1964. The anonymous Zenodo preprint Counterexamples to Erdős Problem 1075, version 7, gives a refutation starting at uniformity five and includes Lean sources. The preprint reports that uniformities three and four remain open.",
+    "revision": "73056e17b967f1941d3da8d5e5c086154bb68ecb",
+    "sha256": "1b9bc006d76abb5eb12f6feb1f67761784ba8713f46d272db2e4befddeb691c3"
+  },
+  "source_digest": "1b9bc006d76abb5eb12f6feb1f67761784ba8713f46d272db2e4befddeb691c3",
+  "sources": {
+    "README.md": {
+      "sha256": "1b9bc006d76abb5eb12f6feb1f67761784ba8713f46d272db2e4befddeb691c3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ r : ℕ, 3 ≤ r →\n  ∃ c : ℝ, 1 / (r : ℝ) ^ r < c ∧\n    ∀ ε : ℝ, 0 < ε →\n      ∃ m : ℕ → ℕ,\n        (∀ k : ℕ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n → k ≤ m n) ∧\n        ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n          ∀ E : Finset (Finset (Fin n)),\n            (∀ e ∈ E, e.card = r) →\n            (1 + ε) * ((n : ℝ) / (r : ℝ)) ^ r ≤ (E.card : ℝ) →\n            ∃ S : Finset (Fin n), S.card = m n ∧\n              c * (S.card : ℝ) ^ r ≤ ((E.filter (fun e => e ⊆ S)).card : ℝ)\n)\n",
+    "state": "preparing",
+    "target_digest": "fcc275863983e055a3fe9d3ce64d127f931ed78874b5dfc2264a779836313fcf"
+  },
+  "target_id": "proposition"
+}
